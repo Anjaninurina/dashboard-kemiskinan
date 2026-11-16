@@ -50,3 +50,23 @@ def interpretasi(r):
     kekuatan = 'lemah' if a < 0.3 else 'sedang' if a < 0.7 else 'kuat'
     arah = 'positif' if r > 0 else 'negatif'
     return 'Hubungan ' + kekuatan + ' dan ' + arah + '.'
+
+WARNA = {
+    'utama': '#2563EB',
+    'sorot': '#F97316',
+    'netral': '#6B7280',
+    'grid': '#E5E7EB',
+    'teks': '#111827',
+    'kartu': '#FFFFFF',
+    'sekuensial': ['#BFDBFE', '#60A5FA', '#2563EB', '#1E3A8A'],
+}
+
+def gaya_grafik(fig):
+    fig.update_layout(
+        plot_bgcolor=WARNA['kartu'],
+        paper_bgcolor=WARNA['kartu'],
+        font=dict(color=WARNA['teks']),
+    )
+    fig.update_xaxes(gridcolor=WARNA['grid'], linecolor=WARNA['grid'], zeroline=False)
+    fig.update_yaxes(gridcolor=WARNA['grid'], linecolor=WARNA['grid'])
+    return fig
