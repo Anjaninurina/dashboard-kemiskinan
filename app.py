@@ -161,38 +161,6 @@ st.markdown(
         fill: {warna_teks} !important;
     }}
 
-    /* Pilihan yang muncul saat dropdown dibuka */
-    [data-baseweb="popover"] li {{
-        color: {warna_teks} !important;
-        background-color: {warna_panel} !important;
-    }}
-
-    [data-baseweb="popover"] li:hover {{
-        background-color: {warna_border} !important;
-    }}
-    [data-baseweb="select"] {{
-        background-color: {warna_panel} !important;
-    }}
-
-    [data-baseweb="select"] * {{
-        color: {warna_teks} !important;
-    }}
-
-    [data-baseweb="popover"] {{
-        background-color: {warna_panel} !important;
-    }}
-
-    [data-baseweb="popover"] *,
-    [role="listbox"] *,
-    [role="option"] {{
-        color: {warna_teks} !important;
-    }}
-
-    input,
-    textarea {{
-        color: {warna_teks} !important;
-        background-color: {warna_panel} !important;
-    }}
 
     /* Tab */
     [data-testid="stTab"],
@@ -276,33 +244,46 @@ st.markdown(
     
     
 /* Perbaikan dropdown provinsi */
-div[data-baseweb="popover"],
-div[data-baseweb="popover"] > div,
-div[data-baseweb="menu"],
-div[data-baseweb="menu"] > ul,
-div[data-baseweb="popover"] ul {{
+
+/* FIX DROPDOWN PROVINSI */
+[data-baseweb="popover"],
+[data-baseweb="popover"] > div,
+[data-baseweb="menu"],
+[data-baseweb="menu"] > ul,
+[data-baseweb="popover"] ul,
+[role="listbox"] {{
+    background: {warna_panel} !important;
     background-color: {warna_panel} !important;
+    color: {warna_teks} !important;
 }}
 
-div[data-baseweb="popover"] li,
-div[data-baseweb="menu"] li,
-div[data-baseweb="popover"] [role="option"],
-div[data-baseweb="menu"] [role="option"] {{
+[data-baseweb="popover"] li,
+[data-baseweb="menu"] li,
+[role="option"] {{
+    background: {warna_panel} !important;
     background-color: {warna_panel} !important;
     color: {warna_teks} !important;
     -webkit-text-fill-color: {warna_teks} !important;
 }}
 
-div[data-baseweb="popover"] li:hover,
-div[data-baseweb="menu"] li:hover,
-div[data-baseweb="popover"] [role="option"]:hover {{
+[data-baseweb="popover"] li *,
+[data-baseweb="menu"] li *,
+[role="option"] * {{
+    color: {warna_teks} !important;
+    -webkit-text-fill-color: {warna_teks} !important;
+}}
+
+[role="option"][aria-selected="true"],
+[role="option"][aria-selected="true"] * {{
     background-color: {warna_border} !important;
-}}
-
-div[data-baseweb="popover"] li span,
-div[data-baseweb="menu"] li span {{
     color: {warna_teks} !important;
     -webkit-text-fill-color: {warna_teks} !important;
+}}
+
+[role="option"]:hover,
+[data-baseweb="menu"] li:hover {{
+    background-color: {warna_border} !important;
+    color: {warna_teks} !important;
 }}
 
 
