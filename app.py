@@ -53,9 +53,14 @@ st.markdown(
         background-color: {warna_bg} !important;
     }}
 
-    [data-testid="stSidebar"] {{
-        background-color: {warna_panel} !important;
-    }}
+    
+[data-testid="stSidebar"] {{
+    background-color: {warna_panel} !important;
+    width: 260px !important;
+    min-width: 260px !important;
+    max-width: 260px !important;
+}}
+
 
     [data-testid="stHeader"] {{
         background-color: transparent !important;
