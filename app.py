@@ -273,28 +273,39 @@ st.markdown(
         background-color: {warna_border} !important;
     }}
 
-    /* Fix dropdown putih di Dark Mode */
-    div[data-baseweb="popover"] {{
-        background-color: {warna_panel} !important;
-    }}
+    
+    
+/* Perbaikan dropdown provinsi */
+div[data-baseweb="popover"],
+div[data-baseweb="popover"] > div,
+div[data-baseweb="menu"],
+div[data-baseweb="menu"] > ul,
+div[data-baseweb="popover"] ul {{
+    background-color: {warna_panel} !important;
+}}
 
-    div[data-baseweb="popover"] ul {{
-        background-color: {warna_panel} !important;
-    }}
+div[data-baseweb="popover"] li,
+div[data-baseweb="menu"] li,
+div[data-baseweb="popover"] [role="option"],
+div[data-baseweb="menu"] [role="option"] {{
+    background-color: {warna_panel} !important;
+    color: {warna_teks} !important;
+    -webkit-text-fill-color: {warna_teks} !important;
+}}
 
-    div[data-baseweb="popover"] li {{
-        background-color: {warna_panel} !important;
-        color: {warna_teks} !important;
-    }}
+div[data-baseweb="popover"] li:hover,
+div[data-baseweb="menu"] li:hover,
+div[data-baseweb="popover"] [role="option"]:hover {{
+    background-color: {warna_border} !important;
+}}
 
-    div[data-baseweb="popover"] li span {{
-        color: {warna_teks} !important;
-        -webkit-text-fill-color: {warna_teks} !important;
-    }}
+div[data-baseweb="popover"] li span,
+div[data-baseweb="menu"] li span {{
+    color: {warna_teks} !important;
+    -webkit-text-fill-color: {warna_teks} !important;
+}}
 
-    div[data-baseweb="popover"] li:hover {{
-        background-color: {warna_border} !important;
-    }}
+
     </style>
     """,
     unsafe_allow_html=True
