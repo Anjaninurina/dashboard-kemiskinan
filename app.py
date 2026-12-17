@@ -286,6 +286,35 @@ st.markdown(
     color: {warna_teks} !important;
 }}
 
+/* FIX IKON DAN TOMBOL DROPDOWN */
+[data-testid="stSelectbox"] [data-baseweb="select"] {{
+    background-color: {warna_panel} !important;
+    border-color: {warna_border} !important;
+}}
+
+[data-testid="stSelectbox"] [data-baseweb="select"] > div {{
+    background-color: {warna_panel} !important;
+    border-color: {warna_border} !important;
+}}
+
+[data-testid="stSelectbox"] [data-baseweb="select"] svg,
+[data-testid="stSelectbox"] [data-baseweb="select"] svg path {{
+    fill: {warna_teks} !important;
+    stroke: {warna_teks} !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}}
+
+[data-testid="stSelectbox"] [data-baseweb="select"] div[aria-hidden="true"] {{
+    background-color: {warna_panel} !important;
+    color: {warna_teks} !important;
+}}
+
+[data-testid="stSelectbox"] [data-baseweb="select"] div[aria-hidden="true"] svg {{
+    fill: {warna_teks} !important;
+    stroke: {warna_teks} !important;
+}}
+
 
     </style>
     """,
