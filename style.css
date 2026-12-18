@@ -441,3 +441,58 @@
         overflow: hidden !important;
     }
 }
+
+
+/* Perbaikan khusus tombol BUKA sidebar saat sidebar tertutup.
+   Tidak mengubah layout, breakpoint, atau tombol tutup sidebar. */
+[data-testid="stExpandSidebarButton"],
+[data-testid="stSidebarCollapsedControl"] {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    z-index: 999999 !important;
+}
+
+[data-testid="stExpandSidebarButton"] button,
+[data-testid="stSidebarCollapsedControl"] button,
+button[data-testid="stExpandSidebarButton"] {
+    background: __WARNA_PANEL__ !important;
+    background-color: __WARNA_PANEL__ !important;
+    border: 1px solid __WARNA_BORDER__ !important;
+    border-radius: 8px !important;
+    color: __WARNA_TEKS__ !important;
+    -webkit-text-fill-color: __WARNA_TEKS__ !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+[data-testid="stExpandSidebarButton"] *,
+[data-testid="stSidebarCollapsedControl"] * {
+    color: __WARNA_TEKS__ !important;
+    -webkit-text-fill-color: __WARNA_TEKS__ !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+[data-testid="stExpandSidebarButton"] svg,
+[data-testid="stExpandSidebarButton"] svg *,
+[data-testid="stSidebarCollapsedControl"] svg,
+[data-testid="stSidebarCollapsedControl"] svg * {
+    fill: __WARNA_TEKS__ !important;
+    stroke: __WARNA_TEKS__ !important;
+}
+
+[data-testid="stExpandSidebarButton"] [data-testid="stIconMaterial"],
+[data-testid="stSidebarCollapsedControl"] [data-testid="stIconMaterial"],
+[data-testid="stExpandSidebarButton"] .material-symbols-rounded,
+[data-testid="stSidebarCollapsedControl"] .material-symbols-rounded {
+    color: __WARNA_TEKS__ !important;
+    -webkit-text-fill-color: __WARNA_TEKS__ !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+[data-testid="stExpandSidebarButton"] button:hover,
+[data-testid="stSidebarCollapsedControl"] button:hover {
+    background-color: __WARNA_BORDER__ !important;
+}
