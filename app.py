@@ -44,259 +44,18 @@ else:
     warna_grafik = '#FFFFFF'
     template_grafik = 'plotly_white'
 
-# CSS
+# CSS responsif dari file terpisah
+with open("style.css", encoding="utf-8") as file:
+    css = file.read()
+
+css = css.replace("__WARNA_BG__", warna_bg)
+css = css.replace("__WARNA_PANEL__", warna_panel)
+css = css.replace("__WARNA_TEKS__", warna_teks)
+css = css.replace("__WARNA_SUB__", warna_sub)
+css = css.replace("__WARNA_BORDER__", warna_border)
+
 st.markdown(
-    f"""
-    <style>
-    .stApp,
-    [data-testid="stAppViewContainer"] {{
-        background-color: {warna_bg} !important;
-    }}
-
-    [data-testid="stSidebar"] {{
-        background-color: {warna_panel} !important;
-    }}
-
-    [data-testid="stHeader"] {{
-        background-color: transparent !important;
-    }}
-
-    /* Tombol membuka sidebar */
-    [data-testid="stSidebarCollapsedControl"] {{
-        display: flex !important;
-        visibility: visible !important;
-        opacity: 1 !important;
-        z-index: 999999 !important;
-    }}
-
-    [data-testid="stSidebarCollapsedControl"] button {{
-        background-color: {warna_panel} !important;
-        border: 1px solid {warna_border} !important;
-        border-radius: 8px !important;
-        color: {warna_teks} !important;
-        visibility: visible !important;
-        opacity: 1 !important;
-    }}
-
-    [data-testid="stSidebarCollapsedControl"] button:hover {{
-        background-color: {warna_border} !important;
-    }}
-
-    [data-testid="stSidebarCollapsedControl"] svg,
-    [data-testid="stSidebarCollapsedControl"] svg * {{
-        color: {warna_teks} !important;
-        fill: {warna_teks} !important;
-        stroke: {warna_teks} !important;
-        visibility: visible !important;
-        opacity: 1 !important;
-    }}
-
-    /* Teks */
-    .stApp p,
-    .stApp li,
-    .stApp label,
-    .stApp h1,
-    .stApp h2,
-    .stApp h3,
-    .stApp h4,
-    .stApp [data-testid="stMarkdownContainer"] {{
-        color: {warna_teks} !important;
-    }}
-
-    [data-testid="stSidebar"] p,
-    [data-testid="stSidebar"] label,
-    [data-testid="stSidebar"] span,
-    [data-testid="stSidebar"] h1,
-    [data-testid="stSidebar"] h2,
-    [data-testid="stSidebar"] h3 {{
-        color: {warna_teks} !important;
-    }}
-
-    [data-testid="stCaptionContainer"],
-    [data-testid="stCaptionContainer"] * {{
-        color: {warna_sub} !important;
-    }}
-
-    /* KPI */
-    [data-testid="stMetric"] {{
-        background-color: {warna_panel} !important;
-        border: 1px solid {warna_border} !important;
-        padding: 16px 18px !important;
-        border-radius: 14px !important;
-    }}
-
-    [data-testid="stMetricLabel"],
-    [data-testid="stMetricLabel"] * {{
-        color: {warna_sub} !important;
-    }}
-
-    [data-testid="stMetricValue"],
-    [data-testid="stMetricValue"] * {{
-        color: {warna_teks} !important;
-        -webkit-text-fill-color: {warna_teks} !important;
-    }}
-
-    [data-testid="stMetricDelta"],
-    [data-testid="stMetricDelta"] * {{
-        color: {warna_sub} !important;
-        -webkit-text-fill-color: {warna_sub} !important;
-    }}
-
-    /* Filter */
-    /* Dropdown provinsi */
-    [data-testid="stSidebar"] [data-testid="stSelectbox"] {{
-        color: {warna_teks} !important;
-    }}
-
-    [data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] {{
-        background-color: {warna_panel} !important;
-    }}
-
-    [data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] span {{
-        color: {warna_teks} !important;
-        -webkit-text-fill-color: {warna_teks} !important;
-    }}
-
-    [data-testid="stSidebar"] [data-testid="stSelectbox"] svg {{
-        fill: {warna_teks} !important;
-    }}
-
-    /* Pilihan yang muncul saat dropdown dibuka */
-    [data-baseweb="popover"] li {{
-        color: {warna_teks} !important;
-        background-color: {warna_panel} !important;
-    }}
-
-    [data-baseweb="popover"] li:hover {{
-        background-color: {warna_border} !important;
-    }}
-    [data-baseweb="select"] {{
-        background-color: {warna_panel} !important;
-    }}
-
-    [data-baseweb="select"] * {{
-        color: {warna_teks} !important;
-    }}
-
-    [data-baseweb="popover"] {{
-        background-color: {warna_panel} !important;
-    }}
-
-    [data-baseweb="popover"] *,
-    [role="listbox"] *,
-    [role="option"] {{
-        color: {warna_teks} !important;
-    }}
-
-    input,
-    textarea {{
-        color: {warna_teks} !important;
-        background-color: {warna_panel} !important;
-    }}
-
-    /* Tab */
-    [data-testid="stTab"],
-    [data-testid="stTab"] * {{
-        color: {warna_teks} !important;
-    }}
-
-    /* Tombol */
-    [data-testid="stButton"] button {{
-        border-radius: 8px;
-    }}
-
-    /* Info dan peringatan */
-    [data-testid="stAlert"] {{
-        background-color: {warna_panel} !important;
-        border: 1px solid {warna_border} !important;
-    }}
-
-    [data-testid="stAlert"] *,
-    [data-testid="stAlert"] p {{
-        color: {warna_teks} !important;
-        -webkit-text-fill-color: {warna_teks} !important;
-    }}
-
-    /* Header dashboard */
-    .header-dashboard {{
-        background: linear-gradient(120deg, #142B4A, #2563EB);
-        padding: 28px 32px;
-        border-radius: 16px;
-        margin-bottom: 24px;
-    }}
-
-    .header-dashboard h1 {{
-        color: white !important;
-        font-size: 30px;
-        margin-bottom: 8px;
-    }}
-
-    .header-dashboard p {{
-        color: #DBEAFE !important;
-        margin-bottom: 4px;
-    }}
-
-    .header-label {{
-        color: #93C5FD !important;
-        font-size: 13px;
-        font-weight: bold;
-        letter-spacing: 2px;
-    }}
-
-   /* Tombol expand sidebar */
-    [data-testid="stExpandSidebarButton"] {{
-        background-color: {warna_panel} !important;
-        border: 1px solid {warna_border} !important;
-        border-radius: 8px !important;
-    }}
-
-    [data-testid="stExpandSidebarButton"] button,
-    button[data-testid="stExpandSidebarButton"] {{
-        background-color: {warna_panel} !important;
-        color: {warna_teks} !important;
-        border: 1px solid {warna_border} !important;
-        opacity: 1 !important;
-    }}
-
-    /* Ikon Material */
-    [data-testid="stExpandSidebarButton"] [data-testid="stIconMaterial"] {{
-        color: {warna_teks} !important;
-    }}
-
-    [data-testid="stExpandSidebarButton"] span {{
-        color: {warna_teks} !important;
-    }}
-
-    /* Hover */
-    [data-testid="stExpandSidebarButton"]:hover,
-    [data-testid="stExpandSidebarButton"] button:hover {{
-        background-color: {warna_border} !important;
-    }}
-
-    /* Fix dropdown putih di Dark Mode */
-    div[data-baseweb="popover"] {{
-        background-color: {warna_panel} !important;
-    }}
-
-    div[data-baseweb="popover"] ul {{
-        background-color: {warna_panel} !important;
-    }}
-
-    div[data-baseweb="popover"] li {{
-        background-color: {warna_panel} !important;
-        color: {warna_teks} !important;
-    }}
-
-    div[data-baseweb="popover"] li span {{
-        color: {warna_teks} !important;
-        -webkit-text-fill-color: {warna_teks} !important;
-    }}
-
-    div[data-baseweb="popover"] li:hover {{
-        background-color: {warna_border} !important;
-    }}
-    </style>
-    """,
+    "<style>" + css + "</style>",
     unsafe_allow_html=True
 )
 
@@ -383,32 +142,33 @@ def grafik_tema(fig):
 # KPI
 st.subheader('📌 Ringkasan Indikator')
 
-kolom_kpi = st.columns(4)
+with st.container(key="kpi_grid"):
+    kolom_kpi = st.columns(4)
 
-for kol, kode in zip(
-    kolom_kpi,
-    ['kemiskinan', 'ipm', 'tpt', 'rls']
-):
-    r = ringkasan(df, kode)
+    for kol, kode in zip(
+        kolom_kpi,
+        ['kemiskinan', 'ipm', 'tpt', 'rls']
+    ):
+        r = ringkasan(df, kode)
 
-    if pilihan_prov == 'Semua provinsi':
-        nilai = r['rata']
-        ket = 'Rata-rata 38 provinsi'
-    else:
-        nilai = df.loc[
-            df['provinsi'] == pilihan_prov,
-            kode
-        ].iloc[0]
-        ket = pilihan_prov
+        if pilihan_prov == 'Semua provinsi':
+            nilai = r['rata']
+            ket = 'Rata-rata 38 provinsi'
+        else:
+            nilai = df.loc[
+                df['provinsi'] == pilihan_prov,
+                kode
+            ].iloc[0]
+            ket = pilihan_prov
 
-    with kol:
-        st.metric(NAMA[kode], fmt(nilai))
-        st.caption(ket)
-        st.caption('Nasional: ' + fmt(nasional[kode]))
-        st.caption(
-            'Tertinggi: ' + r['tertinggi'][0] +
-            ' · Terendah: ' + r['terendah'][0]
-        )
+        with kol:
+            st.metric(NAMA[kode], fmt(nilai))
+            st.caption(ket)
+            st.caption('Nasional: ' + fmt(nasional[kode]))
+            st.caption(
+                'Tertinggi: ' + r['tertinggi'][0] +
+                ' · Terendah: ' + r['terendah'][0]
+            )
 
 # Tab
 tab1, tab2, tab3, tab4 = st.tabs(
