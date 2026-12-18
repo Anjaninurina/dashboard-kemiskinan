@@ -387,3 +387,19 @@
         overflow: hidden !important;
     }
 }
+/* PAKSA TOMBOL TUTUP SIDEBAR SELALU TERLIHAT */
+[data-testid="stSidebar"] button[kind="header"],
+[data-testid="stSidebar"] [data-testid="stSidebarHeader"] button {
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: flex !important;
+    pointer-events: auto !important;
+    z-index: 999999 !important;
+}
+
+/* Pastikan ikon tombol tidak ikut menghilang */
+[data-testid="stSidebar"] button[kind="header"] svg,
+[data-testid="stSidebar"] [data-testid="stSidebarHeader"] button svg {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
