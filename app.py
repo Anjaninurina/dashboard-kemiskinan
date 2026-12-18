@@ -22,7 +22,7 @@ st.set_page_config(
 
 # Tema
 mode_gelap = st.toggle(
-    '🌙 Mode Gelap',
+    ' Mode Gelap',
     value=False,
     key='toggle_mode_gelap'
 )
@@ -70,7 +70,7 @@ st.markdown(
         <h1>Dashboard Kemiskinan Indonesia</h1>
         <p>Eksplorasi kemiskinan, pembangunan manusia, pendidikan,
         dan ketenagakerjaan di 38 provinsi Indonesia.</p>
-        <p>📊 Sumber data: Badan Pusat Statistik (BPS) · 2024</p>
+        <p>Sumber data: Badan Pusat Statistik (BPS) · 2024</p>
     </div>
     """,
     unsafe_allow_html=True
@@ -140,7 +140,7 @@ def grafik_tema(fig):
     return fig
 
 # KPI
-st.subheader('📌 Ringkasan Indikator')
+st.subheader('Ringkasan Indikator')
 
 with st.container(key="kpi_grid"):
     kolom_kpi = st.columns(4)
@@ -177,7 +177,7 @@ tab1, tab2, tab3, tab4 = st.tabs(
 
 # Ringkasan
 with tab1:
-    st.subheader('📌 Insight Kemiskinan')
+    st.subheader('Insight Kemiskinan')
 
     data_tertinggi = df.loc[df['kemiskinan'].idxmax()]
     data_terendah = df.loc[df['kemiskinan'].idxmin()]
@@ -287,7 +287,7 @@ with tab1:
     st.plotly_chart(grafik_tema(fig2), use_container_width=True)
 
     st.divider()
-    st.subheader('📅 Perbandingan Antarperiode')
+    st.subheader('Perbandingan Antarperiode')
     st.caption(
         'Pilih provinsi pada filter sidebar untuk mengubah '
         'perbandingan dari nasional menjadi provinsi.'
@@ -376,7 +376,7 @@ with tab1:
         )
 
     with kolom_stat:
-        st.markdown('### 📊 Distribusi')
+        st.markdown('###Distribusi')
 
         a, b, c = st.columns(3)
 
@@ -511,7 +511,7 @@ with tab2:
 
 # Data
 with tab3:
-    st.subheader('📋 Data Provinsi')
+    st.subheader('Data Provinsi')
 
     cari = st.text_input('Cari provinsi')
 
