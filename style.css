@@ -290,7 +290,7 @@
 }
 
 /* Ukuran laptop dan tablet lebar */
-@media (min-width: 769px) {
+@media (min-width: 641px) {
     [data-testid="stSidebar"] {
         width: 260px !important;
         min-width: 260px !important;
@@ -303,7 +303,7 @@
 }
 
 /* Ukuran HP */
-@media (max-width: 768px) {
+@media (max-width: 640px) {
     [data-testid="stMainBlockContainer"] {
         padding-left: 0.75rem !important;
         padding-right: 0.75rem !important;
