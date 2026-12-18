@@ -496,3 +496,17 @@ button[data-testid="stExpandSidebarButton"] {
 [data-testid="stSidebarCollapsedControl"] button:hover {
     background-color: __WARNA_BORDER__ !important;
 }
+/* FIX IKON PANAH DROPDOWN PROVINSI */
+[data-testid="stSidebar"] [data-testid="stSelectbox"] svg {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    fill: #1E3A8A !important;
+    stroke: #1E3A8A !important;
+    color: #1E3A8A !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stSelectbox"] svg path {
+    fill: #1E3A8A !important;
+    stroke: #1E3A8A !important;
+}
