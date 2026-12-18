@@ -269,3 +269,128 @@
     fill: __WARNA_TEKS__ !important;
     stroke: __WARNA_TEKS__ !important;
 }
+
+
+/* ==============================
+   RESPONSIVE: HP DAN LAPTOP
+   ============================== */
+
+/* Cegah elemen melebar keluar layar */
+[data-testid="stMainBlockContainer"],
+[data-testid="stVerticalBlock"],
+[data-testid="stHorizontalBlock"] {
+    min-width: 0 !important;
+}
+
+/* Grafik mengikuti lebar area yang tersedia */
+[data-testid="stPlotlyChart"],
+[data-testid="stDeckGlChart"],
+[data-testid="stDataFrame"] {
+    max-width: 100% !important;
+}
+
+/* Ukuran laptop dan tablet lebar */
+@media (min-width: 769px) {
+    [data-testid="stSidebar"] {
+        width: 260px !important;
+        min-width: 260px !important;
+        max-width: 260px !important;
+    }
+
+    .header-dashboard {
+        padding: 28px 32px;
+    }
+}
+
+/* Ukuran HP */
+@media (max-width: 768px) {
+    [data-testid="stMainBlockContainer"] {
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+        max-width: 100% !important;
+    }
+
+    /* Sidebar menjadi panel overlay, bukan mengambil ruang konten */
+    [data-testid="stSidebar"] {
+        width: min(85vw, 300px) !important;
+        min-width: min(85vw, 300px) !important;
+        max-width: min(85vw, 300px) !important;
+    }
+
+    /* Kolom biasa ditumpuk agar tidak saling menekan */
+    [data-testid="stHorizontalBlock"] {
+        flex-wrap: wrap !important;
+        gap: 0.75rem !important;
+    }
+
+    [data-testid="stHorizontalBlock"] > [data-testid="column"] {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        min-width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* KPI tetap dua kolom di HP */
+    .st-key-kpi_grid [data-testid="stHorizontalBlock"] > [data-testid="column"] {
+        flex: 1 1 calc(50% - 0.5rem) !important;
+        width: calc(50% - 0.5rem) !important;
+        min-width: calc(50% - 0.5rem) !important;
+        max-width: calc(50% - 0.5rem) !important;
+    }
+
+    [data-testid="stMetric"] {
+        padding: 12px !important;
+        min-width: 0 !important;
+    }
+
+    [data-testid="stMetricValue"] {
+        font-size: clamp(1.1rem, 5vw, 1.6rem) !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .header-dashboard {
+        padding: 20px 18px !important;
+        border-radius: 12px !important;
+        margin-bottom: 18px !important;
+    }
+
+    .header-dashboard h1 {
+        font-size: clamp(1.35rem, 6vw, 1.8rem) !important;
+        line-height: 1.25 !important;
+    }
+
+    .header-dashboard p {
+        font-size: 0.9rem !important;
+    }
+
+    .header-label {
+        font-size: 0.68rem !important;
+        letter-spacing: 1px !important;
+    }
+
+    /* Tab dapat digeser jika tidak muat */
+    [data-testid="stTabs"] [role="tablist"] {
+        gap: 0.25rem !important;
+        overflow-x: auto !important;
+        flex-wrap: nowrap !important;
+    }
+
+    [data-testid="stTabs"] button[role="tab"] {
+        white-space: nowrap !important;
+        padding-left: 0.65rem !important;
+        padding-right: 0.65rem !important;
+    }
+
+    /* Kontrol input memenuhi lebar layar */
+    [data-testid="stSelectbox"],
+    [data-testid="stTextInput"],
+    [data-testid="stRadio"] {
+        width: 100% !important;
+    }
+
+    /* Peta tidak melebihi layar */
+    [data-testid="stDeckGlChart"] {
+        width: 100% !important;
+        overflow: hidden !important;
+    }
+}
