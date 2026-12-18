@@ -68,7 +68,7 @@ st.markdown(
     <div class="header-dashboard">
         <div class="header-label">DATA INSIGHTS · INDONESIA 2024</div>
         <h1>Dashboard Kemiskinan Indonesia</h1>
-        <p>Eksplorasi kemiskinan, pembangunan manusia, pendidikan,
+        <p>Jelajahi indikator kemiskinan, pembangunan manusia, pendidikan,
         dan ketenagakerjaan di 38 provinsi Indonesia.</p>
         <p>Sumber data: Badan Pusat Statistik (BPS) · 2024</p>
     </div>
@@ -171,8 +171,8 @@ with st.container(key="kpi_grid"):
             )
 
 # Tab
-tab1, tab2, tab3, tab4 = st.tabs(
-    ['Ringkasan', 'Korelasi', 'Data', 'Tentang Data']
+tab1, tab2, tab3, tab4, tab5 = st.tabs(
+    ['Ringkasan', 'Korelasi', 'Perbandingan', 'Data', 'Tentang Data']
 )
 
 # Ringkasan
@@ -509,8 +509,96 @@ with tab2:
             'Korelasi bukan sebab-akibat. Nilai ekstrem dapat memengaruhi hasil.'
         )
 
-# Data
+
+# Perbandingan dua provinsi
 with tab3:
+    st.subheader('Bandingkan Dua Provinsi')
+    st.caption(
+        'Bandingkan empat indikator utama pada periode yang sedang dipilih. '
+        'Nilai yang lebih tinggi tidak selalu berarti kondisi yang lebih baik.'
+    )
+
+    daftar_provinsi = sorted(prov['provinsi'].dropna().unique().tolist())
+    pilih_kiri, pilih_kanan = st.columns(2)
+
+    with pilih_kiri:
+        prov_a = st.selectbox(
+            'Provinsi pertama',
+            daftar_provinsi,
+            index=0,
+            key='banding_prov_a'
+        )
+
+    with pilih_kanan:
+        index_b = 1 if len(daftar_provinsi) > 1 else 0
+        prov_b = st.selectbox(
+            'Provinsi kedua',
+            daftar_provinsi,
+            index=index_b,
+            key='banding_prov_b'
+        )
+
+    if prov_a == prov_b:
+        st.warning('Pilih dua provinsi yang berbeda agar perbandingan bermakna.')
+    else:
+        baris_a = df.loc[df['provinsi'] == prov_a].iloc[0]
+        baris_b = df.loc[df['provinsi'] == prov_b].iloc[0]
+
+        st.markdown('#### Ringkasan indikator')
+        metrik = ['kemiskinan', 'ipm', 'tpt', 'rls']
+        kolom_banding = st.columns(4)
+
+        for kol, kode in zip(kolom_banding, metrik):
+            nilai_a = baris_a[kode]
+            nilai_b = baris_b[kode]
+            with kol:
+                st.metric(NAMA[kode], fmt(nilai_a), help=f'{prov_a}: {fmt(nilai_a)}')
+                st.caption(f'{prov_b}: {fmt(nilai_b)}')
+                if pd.notna(nilai_a) and pd.notna(nilai_b):
+                    st.caption(f'Selisih: {abs(nilai_a - nilai_b):.2f}')
+
+        st.divider()
+        indikator_banding = st.selectbox(
+            'Pilih indikator untuk grafik perbandingan',
+            metrik,
+            format_func=lambda kode: NAMA[kode],
+            key='indikator_banding'
+        )
+
+        data_banding = pd.DataFrame({
+            'Provinsi': [prov_a, prov_b],
+            'Nilai': [baris_a[indikator_banding], baris_b[indikator_banding]]
+        })
+
+        fig_banding = px.bar(
+            data_banding,
+            x='Provinsi',
+            y='Nilai',
+            color='Provinsi',
+            text='Nilai',
+            title=f'Perbandingan {NAMA[indikator_banding]}',
+            color_discrete_sequence=[WARNA['utama'], WARNA['sorot']]
+        )
+        fig_banding.update_traces(texttemplate='%{text:.2f}', textposition='outside')
+        fig_banding.update_layout(
+            height=420,
+            showlegend=False,
+            yaxis_title=NAMA[indikator_banding],
+            xaxis_title=''
+        )
+        st.plotly_chart(grafik_tema(fig_banding), use_container_width=True)
+
+        nilai_a = baris_a[indikator_banding]
+        nilai_b = baris_b[indikator_banding]
+        if pd.notna(nilai_a) and pd.notna(nilai_b):
+            nama_lebih_tinggi = prov_a if nilai_a > nilai_b else prov_b
+            st.info(
+                f'{nama_lebih_tinggi} memiliki nilai {NAMA[indikator_banding].lower()} '
+                f'lebih tinggi sebesar {abs(nilai_a - nilai_b):.2f} dibandingkan provinsi lainnya.'
+            )
+
+# Data
+with tab4:
     st.subheader('Data Provinsi')
 
     cari = st.text_input('Cari provinsi')
@@ -527,15 +615,15 @@ with tab3:
     )
 
     st.download_button(
-        'Unduh CSV',
+        '⬇️ Unduh CSV',
         tabel.to_csv(index=False).encode('utf-8'),
         'data_kemiskinan_2024.csv',
         'text/csv'
     )
 
 # Tentang
-with tab4:
-    st.subheader('Tentang Data')
+with tab5:
+    st.subheader('ℹ️ Tentang Data')
 
     st.markdown(
         """
