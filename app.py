@@ -44,10 +44,9 @@ else:
     warna_grafik = '#FFFFFF'
     template_grafik = 'plotly_white'
 
-# CSS
-# CSS dari file terpisah
-with open("style.css", encoding="utf-8") as file_css:
-    css = file_css.read()
+# CSS responsif dari file terpisah
+with open("style.css", encoding="utf-8") as file:
+    css = file.read()
 
 css = css.replace("__WARNA_BG__", warna_bg)
 css = css.replace("__WARNA_PANEL__", warna_panel)
@@ -143,32 +142,33 @@ def grafik_tema(fig):
 # KPI
 st.subheader('📌 Ringkasan Indikator')
 
-kolom_kpi = st.columns(4)
+with st.container(key="kpi_grid"):
+    kolom_kpi = st.columns(4)
 
-for kol, kode in zip(
-    kolom_kpi,
-    ['kemiskinan', 'ipm', 'tpt', 'rls']
-):
-    r = ringkasan(df, kode)
+    for kol, kode in zip(
+        kolom_kpi,
+        ['kemiskinan', 'ipm', 'tpt', 'rls']
+    ):
+        r = ringkasan(df, kode)
 
-    if pilihan_prov == 'Semua provinsi':
-        nilai = r['rata']
-        ket = 'Rata-rata 38 provinsi'
-    else:
-        nilai = df.loc[
-            df['provinsi'] == pilihan_prov,
-            kode
-        ].iloc[0]
-        ket = pilihan_prov
+        if pilihan_prov == 'Semua provinsi':
+            nilai = r['rata']
+            ket = 'Rata-rata 38 provinsi'
+        else:
+            nilai = df.loc[
+                df['provinsi'] == pilihan_prov,
+                kode
+            ].iloc[0]
+            ket = pilihan_prov
 
-    with kol:
-        st.metric(NAMA[kode], fmt(nilai))
-        st.caption(ket)
-        st.caption('Nasional: ' + fmt(nasional[kode]))
-        st.caption(
-            'Tertinggi: ' + r['tertinggi'][0] +
-            ' · Terendah: ' + r['terendah'][0]
-        )
+        with kol:
+            st.metric(NAMA[kode], fmt(nilai))
+            st.caption(ket)
+            st.caption('Nasional: ' + fmt(nasional[kode]))
+            st.caption(
+                'Tertinggi: ' + r['tertinggi'][0] +
+                ' · Terendah: ' + r['terendah'][0]
+            )
 
 # Tab
 tab1, tab2, tab3, tab4 = st.tabs(
