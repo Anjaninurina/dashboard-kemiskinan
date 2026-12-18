@@ -19,38 +19,6 @@
     background-color: transparent !important;
 }
 
-/* Area konten utama: gunakan lebar layar yang tersedia */
-[data-testid="stMainBlockContainer"] {
-    width: 100% !important;
-    max-width: none !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    box-sizing: border-box !important;
-    padding-left: 2rem !important;
-    padding-right: 2rem !important;
-}
-
-/* Warna teks dasar, tanpa memaksa seluruh kontainer Markdown menjadi putih */
-.stApp p,
-.stApp li,
-.stApp label,
-.stApp h1,
-.stApp h2,
-.stApp h3,
-.stApp h4 {
-    color: __WARNA_TEKS__ !important;
-}
-
-[data-testid="stMarkdownContainer"] p,
-[data-testid="stMarkdownContainer"] li {
-    color: __WARNA_TEKS__ !important;
-}
-
-[data-testid="stCaptionContainer"],
-[data-testid="stCaptionContainer"] * {
-    color: __WARNA_SUB__ !important;
-}
-
 /* =========================================
    TOMBOL MEMBUKA SIDEBAR
    ATURAN LAMA DIPERTAHANKAN
@@ -135,6 +103,35 @@
 [data-testid="stSidebar"] button[kind="header"]:hover,
 [data-testid="stSidebar"] button[data-testid="stSidebarCollapseButton"]:hover {
     background-color: __WARNA_BORDER__ !important;
+}
+
+/* =========================================
+   TEKS
+   ========================================= */
+
+.stApp p,
+.stApp li,
+.stApp label,
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4,
+.stApp [data-testid="stMarkdownContainer"] {
+    color: __WARNA_TEKS__ !important;
+}
+
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    color: __WARNA_TEKS__ !important;
+}
+
+[data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] * {
+    color: __WARNA_SUB__ !important;
 }
 
 /* =========================================
@@ -357,7 +354,6 @@
 
 @media (max-width: 640px) {
     [data-testid="stMainBlockContainer"] {
-        width: 100% !important;
         padding-left: 0.75rem !important;
         padding-right: 0.75rem !important;
         max-width: 100% !important;
@@ -444,22 +440,4 @@
         width: 100% !important;
         overflow: hidden !important;
     }
-}
-
-
-/* Tab dan kontrol: warna mengikuti tema */
-[data-testid="stTabs"] button[role="tab"],
-[data-testid="stSelectbox"] [data-baseweb="select"],
-[data-testid="stRadio"] label {
-    color: __WARNA_TEKS__ !important;
-}
-
-/* Jaga agar grafik tidak menimbulkan scroll horizontal */
-[data-testid="stPlotlyChart"],
-[data-testid="stDeckGlChart"],
-[data-testid="stDataFrame"] {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    box-sizing: border-box !important;
 }
