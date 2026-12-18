@@ -527,7 +527,7 @@ with tab3:
     )
 
     st.download_button(
-        '⬇️ Unduh CSV',
+        'Unduh CSV',
         tabel.to_csv(index=False).encode('utf-8'),
         'data_kemiskinan_2024.csv',
         'text/csv'
@@ -535,7 +535,7 @@ with tab3:
 
 # Tentang
 with tab4:
-    st.subheader('ℹ️ Tentang Data')
+    st.subheader('Tentang Data')
 
     st.markdown(
         """
