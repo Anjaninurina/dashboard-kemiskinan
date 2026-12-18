@@ -403,3 +403,24 @@
     opacity: 1 !important;
     visibility: visible !important;
 }
+
+/* FIX IKON TOMBOL SIDEBAR MODE GELAP */
+[data-testid="stSidebar"] button[kind="header"],
+[data-testid="stSidebar"] [data-testid="stSidebarHeader"] button {
+    background-color: __WARNA_PANEL__ !important;
+    border: 1px solid __WARNA_BORDER__ !important;
+    color: __WARNA_TEKS__ !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+[data-testid="stSidebar"] button[kind="header"] svg,
+[data-testid="stSidebar"] button[kind="header"] svg *,
+[data-testid="stSidebar"] [data-testid="stSidebarHeader"] button svg,
+[data-testid="stSidebar"] [data-testid="stSidebarHeader"] button svg * {
+    color: __WARNA_TEKS__ !important;
+    fill: __WARNA_TEKS__ !important;
+    stroke: __WARNA_TEKS__ !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
