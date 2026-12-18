@@ -166,35 +166,28 @@
         letter-spacing: 2px;
     }
 
-   /* Tombol expand sidebar */
-    [data-testid="stExpandSidebarButton"] {
-        background-color: __WARNA_PANEL__ !important;
-        border: 1px solid __WARNA_BORDER__ !important;
-        border-radius: 8px !important;
-    }
+/* TOMBOL TUTUP SIDEBAR */
+[data-testid="stSidebar"] button[kind="header"] {
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: flex !important;
+    pointer-events: auto !important;
+    color: __WARNA_TEKS__ !important;
+    background-color: __WARNA_PANEL__ !important;
+    border: 1px solid __WARNA_BORDER__ !important;
+    border-radius: 8px !important;
+}
 
-    [data-testid="stExpandSidebarButton"] button,
-    button[data-testid="stExpandSidebarButton"] {
-        background-color: __WARNA_PANEL__ !important;
-        color: __WARNA_TEKS__ !important;
-        border: 1px solid __WARNA_BORDER__ !important;
-        opacity: 1 !important;
-    }
+[data-testid="stSidebar"] button[kind="header"] svg {
+    visibility: visible !important;
+    opacity: 1 !important;
+    fill: __WARNA_TEKS__ !important;
+    color: __WARNA_TEKS__ !important;
+}
 
-    /* Ikon Material */
-    [data-testid="stExpandSidebarButton"] [data-testid="stIconMaterial"] {
-        color: __WARNA_TEKS__ !important;
-    }
-
-    [data-testid="stExpandSidebarButton"] span {
-        color: __WARNA_TEKS__ !important;
-    }
-
-    /* Hover */
-    [data-testid="stExpandSidebarButton"]:hover,
-    [data-testid="stExpandSidebarButton"] button:hover {
-        background-color: __WARNA_BORDER__ !important;
-    }
+[data-testid="stSidebar"] button[kind="header"]:hover {
+    background-color: __WARNA_BORDER__ !important;
+}
 
     
     
