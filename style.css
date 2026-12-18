@@ -1,8 +1,4 @@
 
-/* =========================================
-   DASAR APLIKASI
-   ========================================= */
-
 .stApp,
 [data-testid="stAppViewContainer"] {
     background-color: __WARNA_BG__ !important;
@@ -128,10 +124,6 @@ button[aria-label="Close sidebar"]:hover {
     background-color: __WARNA_BORDER__ !important;
 }
 
-/* =========================================
-   TEKS
-   ========================================= */
-
 .stApp p,
 .stApp li,
 .stApp label,
@@ -157,10 +149,6 @@ button[aria-label="Close sidebar"]:hover {
     color: __WARNA_SUB__ !important;
 }
 
-/* =========================================
-   KPI
-   ========================================= */
-
 [data-testid="stMetric"] {
     background-color: __WARNA_PANEL__ !important;
     border: 1px solid __WARNA_BORDER__ !important;
@@ -185,10 +173,6 @@ button[aria-label="Close sidebar"]:hover {
     -webkit-text-fill-color: __WARNA_SUB__ !important;
 }
 
-/* =========================================
-   DROPDOWN PROVINSI
-   ========================================= */
-
 [data-testid="stSidebar"] [data-testid="stSelectbox"] {
     color: __WARNA_TEKS__ !important;
 }
@@ -206,10 +190,6 @@ button[aria-label="Close sidebar"]:hover {
     fill: __WARNA_TEKS__ !important;
 }
 
-/* =========================================
-   TAB DAN TOMBOL
-   ========================================= */
-
 [data-testid="stTab"],
 [data-testid="stTab"] * {
     color: __WARNA_TEKS__ !important;
@@ -218,10 +198,6 @@ button[aria-label="Close sidebar"]:hover {
 [data-testid="stButton"] button {
     border-radius: 8px;
 }
-
-/* =========================================
-   INFO DAN PERINGATAN
-   ========================================= */
 
 [data-testid="stAlert"] {
     background-color: __WARNA_PANEL__ !important;
@@ -233,10 +209,6 @@ button[aria-label="Close sidebar"]:hover {
     color: __WARNA_TEKS__ !important;
     -webkit-text-fill-color: __WARNA_TEKS__ !important;
 }
-
-/* =========================================
-   HEADER DASHBOARD
-   ========================================= */
 
 .header-dashboard {
     background: linear-gradient(120deg, #142B4A, #2563EB);
@@ -262,10 +234,6 @@ button[aria-label="Close sidebar"]:hover {
     font-weight: bold;
     letter-spacing: 2px;
 }
-
-/* =========================================
-   DROPDOWN POPOVER
-   ========================================= */
 
 [data-baseweb="popover"],
 [data-baseweb="popover"] > div,
@@ -307,10 +275,6 @@ button[aria-label="Close sidebar"]:hover {
     color: __WARNA_TEKS__ !important;
 }
 
-/* =========================================
-   IKON DROPDOWN
-   ========================================= */
-
 [data-testid="stSelectbox"] [data-baseweb="select"] {
     background-color: __WARNA_PANEL__ !important;
     border-color: __WARNA_BORDER__ !important;
@@ -339,10 +303,6 @@ button[aria-label="Close sidebar"]:hover {
     stroke: __WARNA_TEKS__ !important;
 }
 
-/* =========================================
-   RESPONSIVE DASAR
-   ========================================= */
-
 [data-testid="stMainBlockContainer"],
 [data-testid="stVerticalBlock"],
 [data-testid="stHorizontalBlock"] {
@@ -355,10 +315,6 @@ button[aria-label="Close sidebar"]:hover {
     max-width: 100% !important;
 }
 
-/* =========================================
-   LAPTOP DAN TABLET LEBAR
-   ========================================= */
-
 @media (min-width: 641px) {
     [data-testid="stSidebar"] {
         width: 260px !important;
@@ -370,10 +326,6 @@ button[aria-label="Close sidebar"]:hover {
         padding: 28px 32px;
     }
 }
-
-/* =========================================
-   HP
-   ========================================= */
 
 @media (max-width: 640px) {
     [data-testid="stMainBlockContainer"] {
@@ -546,3 +498,48 @@ button[aria-label="Close sidebar"]:hover {
     }
 }
 
+
+
+/* Final fix: keep the open-sidebar button and its icon readable in both themes */
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="stExpandSidebarButton"],
+button[aria-label="Open sidebar"] {
+    background-color: __WARNA_PANEL__ !important;
+    border: 1px solid __WARNA_SUB__ !important;
+    color: __WARNA_TEKS__ !important;
+    -webkit-text-fill-color: __WARNA_TEKS__ !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Some Streamlit versions render this icon as Material Symbols text, not SVG */
+[data-testid="stSidebarCollapsedControl"] *,
+[data-testid="stExpandSidebarButton"] *,
+button[aria-label="Open sidebar"] * {
+    color: __WARNA_TEKS__ !important;
+    -webkit-text-fill-color: __WARNA_TEKS__ !important;
+    fill: __WARNA_TEKS__ !important;
+    stroke: __WARNA_TEKS__ !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Also cover icons rendered through pseudo-elements */
+[data-testid="stSidebarCollapsedControl"] *::before,
+[data-testid="stSidebarCollapsedControl"] *::after,
+[data-testid="stExpandSidebarButton"] *::before,
+[data-testid="stExpandSidebarButton"] *::after,
+button[aria-label="Open sidebar"] *::before,
+button[aria-label="Open sidebar"] *::after {
+    color: __WARNA_TEKS__ !important;
+    -webkit-text-fill-color: __WARNA_TEKS__ !important;
+}
+
+/* Keep the open button background and outline distinct on hover */
+[data-testid="stSidebarCollapsedControl"] button:hover,
+[data-testid="stExpandSidebarButton"]:hover,
+[data-testid="stExpandSidebarButton"] button:hover,
+button[aria-label="Open sidebar"]:hover {
+    background-color: __WARNA_BORDER__ !important;
+    border-color: __WARNA_SUB__ !important;
+}
