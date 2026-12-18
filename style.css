@@ -1,0 +1,271 @@
+.stApp,
+    [data-testid="stAppViewContainer"] {
+        background-color: __WARNA_BG__ !important;
+    }
+
+    
+[data-testid="stSidebar"] {
+    background-color: __WARNA_PANEL__ !important;
+    width: 260px !important;
+    min-width: 260px !important;
+    max-width: 260px !important;
+}
+
+
+    [data-testid="stHeader"] {
+        background-color: transparent !important;
+    }
+
+    /* Tombol membuka sidebar */
+    [data-testid="stSidebarCollapsedControl"] {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        z-index: 999999 !important;
+    }
+
+    [data-testid="stSidebarCollapsedControl"] button {
+        background-color: __WARNA_PANEL__ !important;
+        border: 1px solid __WARNA_BORDER__ !important;
+        border-radius: 8px !important;
+        color: __WARNA_TEKS__ !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    [data-testid="stSidebarCollapsedControl"] button:hover {
+        background-color: __WARNA_BORDER__ !important;
+    }
+
+    [data-testid="stSidebarCollapsedControl"] svg,
+    [data-testid="stSidebarCollapsedControl"] svg * {
+        color: __WARNA_TEKS__ !important;
+        fill: __WARNA_TEKS__ !important;
+        stroke: __WARNA_TEKS__ !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    /* Teks */
+    .stApp p,
+    .stApp li,
+    .stApp label,
+    .stApp h1,
+    .stApp h2,
+    .stApp h3,
+    .stApp h4,
+    .stApp [data-testid="stMarkdownContainer"] {
+        color: __WARNA_TEKS__ !important;
+    }
+
+    [data-testid="stSidebar"] p,
+    [data-testid="stSidebar"] label,
+    [data-testid="stSidebar"] span,
+    [data-testid="stSidebar"] h1,
+    [data-testid="stSidebar"] h2,
+    [data-testid="stSidebar"] h3 {
+        color: __WARNA_TEKS__ !important;
+    }
+
+    [data-testid="stCaptionContainer"],
+    [data-testid="stCaptionContainer"] * {
+        color: __WARNA_SUB__ !important;
+    }
+
+    /* KPI */
+    [data-testid="stMetric"] {
+        background-color: __WARNA_PANEL__ !important;
+        border: 1px solid __WARNA_BORDER__ !important;
+        padding: 16px 18px !important;
+        border-radius: 14px !important;
+    }
+
+    [data-testid="stMetricLabel"],
+    [data-testid="stMetricLabel"] * {
+        color: __WARNA_SUB__ !important;
+    }
+
+    [data-testid="stMetricValue"],
+    [data-testid="stMetricValue"] * {
+        color: __WARNA_TEKS__ !important;
+        -webkit-text-fill-color: __WARNA_TEKS__ !important;
+    }
+
+    [data-testid="stMetricDelta"],
+    [data-testid="stMetricDelta"] * {
+        color: __WARNA_SUB__ !important;
+        -webkit-text-fill-color: __WARNA_SUB__ !important;
+    }
+
+    /* Filter */
+    /* Dropdown provinsi */
+    [data-testid="stSidebar"] [data-testid="stSelectbox"] {
+        color: __WARNA_TEKS__ !important;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] {
+        background-color: __WARNA_PANEL__ !important;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] span {
+        color: __WARNA_TEKS__ !important;
+        -webkit-text-fill-color: __WARNA_TEKS__ !important;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stSelectbox"] svg {
+        fill: __WARNA_TEKS__ !important;
+    }
+
+
+    /* Tab */
+    [data-testid="stTab"],
+    [data-testid="stTab"] * {
+        color: __WARNA_TEKS__ !important;
+    }
+
+    /* Tombol */
+    [data-testid="stButton"] button {
+        border-radius: 8px;
+    }
+
+    /* Info dan peringatan */
+    [data-testid="stAlert"] {
+        background-color: __WARNA_PANEL__ !important;
+        border: 1px solid __WARNA_BORDER__ !important;
+    }
+
+    [data-testid="stAlert"] *,
+    [data-testid="stAlert"] p {
+        color: __WARNA_TEKS__ !important;
+        -webkit-text-fill-color: __WARNA_TEKS__ !important;
+    }
+
+    /* Header dashboard */
+    .header-dashboard {
+        background: linear-gradient(120deg, #142B4A, #2563EB);
+        padding: 28px 32px;
+        border-radius: 16px;
+        margin-bottom: 24px;
+    }
+
+    .header-dashboard h1 {
+        color: white !important;
+        font-size: 30px;
+        margin-bottom: 8px;
+    }
+
+    .header-dashboard p {
+        color: #DBEAFE !important;
+        margin-bottom: 4px;
+    }
+
+    .header-label {
+        color: #93C5FD !important;
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: 2px;
+    }
+
+   /* Tombol expand sidebar */
+    [data-testid="stExpandSidebarButton"] {
+        background-color: __WARNA_PANEL__ !important;
+        border: 1px solid __WARNA_BORDER__ !important;
+        border-radius: 8px !important;
+    }
+
+    [data-testid="stExpandSidebarButton"] button,
+    button[data-testid="stExpandSidebarButton"] {
+        background-color: __WARNA_PANEL__ !important;
+        color: __WARNA_TEKS__ !important;
+        border: 1px solid __WARNA_BORDER__ !important;
+        opacity: 1 !important;
+    }
+
+    /* Ikon Material */
+    [data-testid="stExpandSidebarButton"] [data-testid="stIconMaterial"] {
+        color: __WARNA_TEKS__ !important;
+    }
+
+    [data-testid="stExpandSidebarButton"] span {
+        color: __WARNA_TEKS__ !important;
+    }
+
+    /* Hover */
+    [data-testid="stExpandSidebarButton"]:hover,
+    [data-testid="stExpandSidebarButton"] button:hover {
+        background-color: __WARNA_BORDER__ !important;
+    }
+
+    
+    
+/* Perbaikan dropdown provinsi */
+
+/* FIX DROPDOWN PROVINSI */
+[data-baseweb="popover"],
+[data-baseweb="popover"] > div,
+[data-baseweb="menu"],
+[data-baseweb="menu"] > ul,
+[data-baseweb="popover"] ul,
+[role="listbox"] {
+    background: __WARNA_PANEL__ !important;
+    background-color: __WARNA_PANEL__ !important;
+    color: __WARNA_TEKS__ !important;
+}
+
+[data-baseweb="popover"] li,
+[data-baseweb="menu"] li,
+[role="option"] {
+    background: __WARNA_PANEL__ !important;
+    background-color: __WARNA_PANEL__ !important;
+    color: __WARNA_TEKS__ !important;
+    -webkit-text-fill-color: __WARNA_TEKS__ !important;
+}
+
+[data-baseweb="popover"] li *,
+[data-baseweb="menu"] li *,
+[role="option"] * {
+    color: __WARNA_TEKS__ !important;
+    -webkit-text-fill-color: __WARNA_TEKS__ !important;
+}
+
+[role="option"][aria-selected="true"],
+[role="option"][aria-selected="true"] * {
+    background-color: __WARNA_BORDER__ !important;
+    color: __WARNA_TEKS__ !important;
+    -webkit-text-fill-color: __WARNA_TEKS__ !important;
+}
+
+[role="option"]:hover,
+[data-baseweb="menu"] li:hover {
+    background-color: __WARNA_BORDER__ !important;
+    color: __WARNA_TEKS__ !important;
+}
+
+/* FIX IKON DAN TOMBOL DROPDOWN */
+[data-testid="stSelectbox"] [data-baseweb="select"] {
+    background-color: __WARNA_PANEL__ !important;
+    border-color: __WARNA_BORDER__ !important;
+}
+
+[data-testid="stSelectbox"] [data-baseweb="select"] > div {
+    background-color: __WARNA_PANEL__ !important;
+    border-color: __WARNA_BORDER__ !important;
+}
+
+[data-testid="stSelectbox"] [data-baseweb="select"] svg,
+[data-testid="stSelectbox"] [data-baseweb="select"] svg path {
+    fill: __WARNA_TEKS__ !important;
+    stroke: __WARNA_TEKS__ !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+[data-testid="stSelectbox"] [data-baseweb="select"] div[aria-hidden="true"] {
+    background-color: __WARNA_PANEL__ !important;
+    color: __WARNA_TEKS__ !important;
+}
+
+[data-testid="stSelectbox"] [data-baseweb="select"] div[aria-hidden="true"] svg {
+    fill: __WARNA_TEKS__ !important;
+    stroke: __WARNA_TEKS__ !important;
+}
