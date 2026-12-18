@@ -110,9 +110,9 @@ def grafik_tema(fig):
         paper_bgcolor=warna_bg,
         plot_bgcolor=warna_grafik,
         font=dict(color=warna_teks),
-        title_font=dict(color=warna_teks),
+        title_font=dict(color=warna_teks, size=16),
         legend_font=dict(color=warna_teks),
-        margin=dict(l=20, r=20, t=60, b=30)
+        margin=dict(l=30, r=35, t=90, b=45)
     )
 
     fig.update_xaxes(
