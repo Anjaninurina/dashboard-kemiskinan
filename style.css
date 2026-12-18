@@ -19,6 +19,38 @@
     background-color: transparent !important;
 }
 
+/* Area konten utama: gunakan lebar layar yang tersedia */
+[data-testid="stMainBlockContainer"] {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+}
+
+/* Warna teks dasar, tanpa memaksa seluruh kontainer Markdown menjadi putih */
+.stApp p,
+.stApp li,
+.stApp label,
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4 {
+    color: __WARNA_TEKS__ !important;
+}
+
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li {
+    color: __WARNA_TEKS__ !important;
+}
+
+[data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] * {
+    color: __WARNA_SUB__ !important;
+}
+
 /* =========================================
    TOMBOL MEMBUKA SIDEBAR
    ATURAN LAMA DIPERTAHANKAN
@@ -103,35 +135,6 @@
 [data-testid="stSidebar"] button[kind="header"]:hover,
 [data-testid="stSidebar"] button[data-testid="stSidebarCollapseButton"]:hover {
     background-color: __WARNA_BORDER__ !important;
-}
-
-/* =========================================
-   TEKS
-   ========================================= */
-
-.stApp p,
-.stApp li,
-.stApp label,
-.stApp h1,
-.stApp h2,
-.stApp h3,
-.stApp h4,
-.stApp [data-testid="stMarkdownContainer"] {
-    color: __WARNA_TEKS__ !important;
-}
-
-[data-testid="stSidebar"] p,
-[data-testid="stSidebar"] label,
-[data-testid="stSidebar"] span,
-[data-testid="stSidebar"] h1,
-[data-testid="stSidebar"] h2,
-[data-testid="stSidebar"] h3 {
-    color: __WARNA_TEKS__ !important;
-}
-
-[data-testid="stCaptionContainer"],
-[data-testid="stCaptionContainer"] * {
-    color: __WARNA_SUB__ !important;
 }
 
 /* =========================================
@@ -354,6 +357,7 @@
 
 @media (max-width: 640px) {
     [data-testid="stMainBlockContainer"] {
+        width: 100% !important;
         padding-left: 0.75rem !important;
         padding-right: 0.75rem !important;
         max-width: 100% !important;
@@ -443,74 +447,19 @@
 }
 
 
-/* Penyempurnaan tampilan dashboard */
-.st-key-kpi_grid {
-    gap: 14px !important;
+/* Tab dan kontrol: warna mengikuti tema */
+[data-testid="stTabs"] button[role="tab"],
+[data-testid="stSelectbox"] [data-baseweb="select"],
+[data-testid="stRadio"] label {
+    color: __WARNA_TEKS__ !important;
 }
 
-.st-key-kpi_grid [data-testid="stMetric"] {
-    min-height: 112px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
-    transition: transform 0.18s ease, box-shadow 0.18s ease !important;
-}
-
-.st-key-kpi_grid [data-testid="stMetricLabel"] {
-    font-size: 0.88rem !important;
-    font-weight: 600 !important;
-}
-
-.st-key-kpi_grid [data-testid="stMetricValue"] {
-    font-size: clamp(1.35rem, 2vw, 1.9rem) !important;
-    font-weight: 750 !important;
-    letter-spacing: -0.03em !important;
-}
-
-[data-testid="stTabs"] [role="tablist"] {
-    border-bottom: 1px solid __WARNA_BORDER__ !important;
-    gap: 0.35rem !important;
-}
-
-[data-testid="stTabs"] button[role="tab"] {
-    font-weight: 600 !important;
-    padding: 0.65rem 0.9rem !important;
-}
-
-[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
-    border-bottom: 3px solid #2563EB !important;
-}
-
-[data-testid="stSubheader"] {
-    letter-spacing: -0.02em !important;
-}
-
-[data-testid="stPlotlyChart"] {
-    border-radius: 12px !important;
-    overflow: hidden !important;
-}
-
-[data-testid="stSelectbox"] [data-baseweb="select"] {
-    border-radius: 10px !important;
-}
-
-[data-testid="stDownloadButton"] button {
-    border-radius: 9px !important;
-    font-weight: 600 !important;
-}
-
-@media (max-width: 640px) {
-    .st-key-kpi_grid [data-testid="stMetric"] {
-        min-height: 96px !important;
-        padding: 11px !important;
-    }
-
-    .st-key-kpi_grid [data-testid="stMetricLabel"] {
-        font-size: 0.76rem !important;
-    }
-
-    .st-key-kpi_grid [data-testid="stMetricValue"] {
-        font-size: 1.25rem !important;
-    }
+/* Jaga agar grafik tidak menimbulkan scroll horizontal */
+[data-testid="stPlotlyChart"],
+[data-testid="stDeckGlChart"],
+[data-testid="stDataFrame"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
 }
